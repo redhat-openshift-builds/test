@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi10/go-toolset@sha256:f849d31b244fa3c304a8bc4f0b2138bb4894f442006d2bcc319bd7982fc358b4 AS builder
+FROM registry.redhat.io/ubi10/go-toolset@sha256:91eacae433d01c621797f6c07beb86a9ccb4952cf4d839e6c55c71ba2bf2c34e AS builder
 
 ARG TARGETARCH=amd64
 
@@ -22,7 +22,7 @@ RUN curl -fLo /tmp/oc.tar.gz \
 RUN GOPATH=/tmp/go go install github.com/onsi/ginkgo/v2/ginkgo@latest && \
     mv /tmp/go/bin/ginkgo /tmp/ginkgo
 
-FROM registry.redhat.io/ubi10/go-toolset@sha256:f849d31b244fa3c304a8bc4f0b2138bb4894f442006d2bcc319bd7982fc358b4
+FROM registry.redhat.io/ubi10/go-toolset@sha256:91eacae433d01c621797f6c07beb86a9ccb4952cf4d839e6c55c71ba2bf2c34e
 
 USER root
 
